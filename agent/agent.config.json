@@ -1,0 +1,8 @@
+{
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "maxTurns": 8,
+  "maxTokens": 16000,
+  "tools": ["list_tests", "find_samples", "get_sample", "request_registration", "request_status_change"],
+  "instructions": "prompts/system.md"
+}

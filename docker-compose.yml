@@ -1,0 +1,52 @@
+name: lab-ops-agent
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: labops
+      POSTGRES_USER: labops
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-labops}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labops"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  registry:
+    build: registry
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/labops
+      DB_PASSWORD: ${DB_PASSWORD:-labops}
+      AGENT_KEY: ${AGENT_KEY:-demo-agent-key}
+    depends_on:
+      db: { condition: service_healthy }
+
+  agent:
+    build: agent
+    environment:
+      REGISTRY_URL: http://registry:8080
+      AGENT_KEY: ${AGENT_KEY:-demo-agent-key}
+      BRAIN: ${BRAIN:-scripted}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      registry: { condition: service_healthy }
+
+  panel:
+    build: panel
+    ports: ["127.0.0.1:${PANEL_PORT:-4300}:8080"]
+    depends_on:
+      registry: { condition: service_healthy }
+      agent: { condition: service_healthy }
+
+  # docker compose --profile monitoring up
+  prometheus:
+    image: prom/prometheus:latest
+    profiles: [monitoring]
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9190}:9090"]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/alerts.yml:/etc/prometheus/alerts.yml:ro
+
+volumes:
+  db:

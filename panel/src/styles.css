@@ -1,0 +1,32 @@
+:root {
+  --ink: #17252b; --muted: #5a6c73; --line: #d5dee1; --paper: #f4f7f7; --card: #fff;
+  --accent: #0b6b66; --accent-soft: #e0f0ee; --wait: #8a5200; --wait-soft: #fdf0d9;
+  --bad: #a3282c; --bad-soft: #fbe6e6; --ok: #1f6b3a; --ok-soft: #e3f3e8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+h2 { font-size: 1.15rem; margin: 0 0 .25rem; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: .4rem .8rem; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: .45rem .6rem; background: var(--card); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.stack { display: grid; gap: .75rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.spread { justify-content: space-between; }
+.empty { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .85rem; }
+code, pre { font-family: Consolas, ui-monospace, monospace; font-size: .85rem; }
+.tag { display: inline-block; border-radius: 4px; padding: .05rem .45rem; font-size: .8rem; font-weight: 600; background: var(--paper); white-space: nowrap; }
+.tag.PENDING, .tag.RESULTS_READY, .tag.running { background: var(--wait-soft); color: var(--wait); }
+.tag.EXECUTED, .tag.RELEASED, .tag.completed { background: var(--ok-soft); color: var(--ok); }
+.tag.REJECTED, .tag.failed { background: var(--bad-soft); color: var(--bad); }
+.tag.IN_ANALYSIS, .tag.RECEIVED { background: var(--accent-soft); color: var(--accent); }

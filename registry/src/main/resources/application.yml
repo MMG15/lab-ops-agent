@@ -1,0 +1,19 @@
+spring:
+  application.name: registry
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/labops}
+    username: ${DB_USER:labops}
+    password: ${DB_PASSWORD:labops}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+management:
+  endpoints.web.exposure.include: health,prometheus
+labops:
+  demo-data: ${DEMO_DATA:true}
+  # Demo identities. Override every key through the environment outside a local demo.
+  users:
+    - { name: ops-agent, role: AGENT, key: "${AGENT_KEY:demo-agent-key}" }
+    - { name: rita.reception, role: RECEPTION, key: "${RECEPTION_KEY:demo-reception-key}" }
+    - { name: ana.analyst, role: ANALYST, key: "${ANALYST_KEY:demo-analyst-key}" }
+    - { name: marco.manager, role: LAB_MANAGER, key: "${MANAGER_KEY:demo-manager-key}" }

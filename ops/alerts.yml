@@ -1,0 +1,13 @@
+groups:
+  - name: lab-ops
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        annotations: { summary: "{{ $labels.job }} is not answering" }
+      - alert: AgentRunsFailing
+        expr: sum(increase(agent_runs_total{status="failed"}[10m])) > 3
+        annotations: { summary: "More than 3 agent runs failed in 10 minutes" }
+      - alert: AgentTokenSpike
+        expr: sum(increase(agent_tokens_total[1h])) > 1000000
+        annotations: { summary: "The agent used over a million tokens in the last hour" }

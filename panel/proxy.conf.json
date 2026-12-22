@@ -1,0 +1,4 @@
+{
+  "/registry": { "target": "http://localhost:8080", "pathRewrite": { "^/registry": "" } },
+  "/agent": { "target": "http://localhost:3000", "pathRewrite": { "^/agent": "" } }
+}
